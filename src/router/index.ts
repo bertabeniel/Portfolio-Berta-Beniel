@@ -1,0 +1,38 @@
+import Home from "@/pages/home/Home.vue";
+import Proyectos from "@/pages/proyectos/Proyectos.vue";
+import SobreMi from "@/pages/sobre-mi/SobreMi.vue";
+import Contactame from "@/pages/contactame/Contactame.vue";
+import { createRouter, createWebHashHistory } from "vue-router";
+
+
+
+export const router = createRouter({
+  history: createWebHashHistory(import.meta.env.BASE_URL),
+
+  routes: [
+    {
+      path: '/',
+      name: 'home',
+      component: Home
+    },
+    {
+      path: '/proyectos',
+      name: 'proyectos',
+      component: Proyectos
+    },
+    {
+      path: '/sobre-mi',
+      name: 'sobre-mi',
+      component: SobreMi
+    },
+    {
+      path: '/contactame',
+      name: 'contactame',
+      component: Contactame
+    },
+    {
+      path: '/:patchMatch(.*)',
+      redirect: '/'
+    }
+  ]
+})
