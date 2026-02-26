@@ -6,6 +6,7 @@ import { RouterLink, RouterView } from 'vue-router';
   <div class="layout">
     <header class="header">
       <nav class="nav">
+        <RouterLink to="/" class="nav-link">Home</RouterLink>
         <RouterLink to="/proyectos" class="nav-link">Proyectos</RouterLink>
         <RouterLink to="/sobre-mi" class="nav-link">Sobre mi</RouterLink>
         <RouterLink to="/contactame" class="nav-link">Contactame</RouterLink>

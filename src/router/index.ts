@@ -1,7 +1,7 @@
-import Home from "@/pages/home/Home.vue";
-import Proyectos from "@/pages/proyectos/Proyectos.vue";
-import SobreMi from "@/pages/sobre-mi/SobreMi.vue";
-import Contactame from "@/pages/contactame/Contactame.vue";
+import Home from "../pages/home/Home.vue";
+import Proyectos from "../pages/proyectos/Proyectos.vue";
+import SobreMi from "../pages/sobre-mi/SobreMi.vue";
+import Contactame from "../pages/contactame/Contactame.vue";
 import { createRouter, createWebHashHistory } from "vue-router";
 
 
