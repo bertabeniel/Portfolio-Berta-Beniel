@@ -7,9 +7,12 @@ import { RouterLink, RouterView } from 'vue-router';
     <header class="header">
       <nav class="nav">
         <RouterLink to="/" class="nav-link">Home</RouterLink>
-        <RouterLink to="/proyectos" class="nav-link">Proyectos</RouterLink>
-        <RouterLink to="/sobre-mi" class="nav-link">Sobre mi</RouterLink>
-        <RouterLink to="/contactame" class="nav-link">Contactame</RouterLink>
+
+        <div class="nav-right">
+          <RouterLink to="/proyectos" class="nav-link">Proyectos</RouterLink>
+          <RouterLink to="/sobre-mi" class="nav-link">Sobre mi</RouterLink>
+          <RouterLink to="/contactame" class="nav-link">Contactame</RouterLink>
+        </div>
       </nav>
     </header>
 
@@ -26,6 +29,7 @@ import { RouterLink, RouterView } from 'vue-router';
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: #fff1b0;
 }
 
 .header,
@@ -33,7 +37,23 @@ import { RouterLink, RouterView } from 'vue-router';
   padding: 1rem;
 }
 
+.header {
+  width: 100%;
+  padding: 2rem 2rem;
+  background: #c0defc;
+}
+
+.footer {
+  background: #c0defc;
+}
+
 .nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-right {
+  margin-left: auto;
   display: flex;
   gap: 1rem;
 }

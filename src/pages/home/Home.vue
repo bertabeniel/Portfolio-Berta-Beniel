@@ -2,15 +2,29 @@
 </script>
 
 <template>
-  <section>
-    <h1 class="title">Diseño web y apps interactivas</h1>
+  <section class="hero">
+    <h1 class="title">Portfolio creativo</h1>
   </section>
 </template>
 
 <style scoped>
-.title {
-  text-align: center;
+@font-face {
+  font-family: "AlteHaasGroteskBold";
+  src: url("/fonts/AlteHaasGroteskBold.ttf") format("truetype");
   font-weight: 700;
-  font-size: 2.25rem;
+  font-style: normal;
+}
+
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.title {
+  font-family: "AlteHaasGroteskBold", sans-serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
 }
 </style>
