@@ -17,8 +17,9 @@ const trabajos = [1, 2, 3, 4, 5, 6];
 
 <style scoped>
 .proyectos {
-  max-width: 1100px;
+  width: min(1200px, 100%);
   margin: 0 auto;
+  padding: 2rem;
 }
 
 .title {
@@ -35,17 +36,17 @@ const trabajos = [1, 2, 3, 4, 5, 6];
 
 .card {
   border: 1px solid #d4d4d8;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  background: #fff;
+  background: #fff9dc;
 }
 
 .image-placeholder {
-  height: 180px;
-  background: #f4f4f5;
+  height: 230px;
+  background: #f0dae4;
   display: grid;
   place-items: center;
-  color: #71717a;
+  color: #43282e;
   font-weight: 600;
 }
 

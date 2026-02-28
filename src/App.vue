@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router';
 </script>
 
@@ -6,12 +6,17 @@ import { RouterLink, RouterView } from 'vue-router';
   <div class="layout">
     <header class="header">
       <nav class="nav">
-        <RouterLink to="/" class="nav-link">Home</RouterLink>
+        <div class="nav-left">
+          <RouterLink to="/sobre-mi" class="nav-link" active-class="is-active">About me</RouterLink>
+        </div>
+
+        <div class="nav-center">
+          <RouterLink to="/" class="nav-link" exact-active-class="is-active">Home</RouterLink>
+        </div>
 
         <div class="nav-right">
-          <RouterLink to="/proyectos" class="nav-link">Proyectos</RouterLink>
-          <RouterLink to="/sobre-mi" class="nav-link">Sobre mi</RouterLink>
-          <RouterLink to="/contactame" class="nav-link">Contactame</RouterLink>
+          <RouterLink to="/proyectos" class="nav-link" active-class="is-active">Proyectos</RouterLink>
+          <RouterLink to="/contactame" class="nav-link" active-class="is-active">Contáctame</RouterLink>
         </div>
       </nav>
     </header>
@@ -29,31 +34,37 @@ import { RouterLink, RouterView } from 'vue-router';
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #fff1b0;
-}
-
-.header,
-.footer {
-  padding: 1rem;
+  background: #FFF1DF;
+  color: #43282e;
 }
 
 .header {
   width: 100%;
-  padding: 2rem 2rem;
-  background: #c0defc;
+  padding: 2rem;
+  background: #C793AA;
 }
 
 .footer {
-  background: #c0defc;
+  padding: 1rem 2rem;
+  background: #C793AA;
 }
 
 .nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
 }
 
+.nav-left {
+  justify-self: start;
+}
+
+.nav-center {
+  justify-self: center;
+}
+
 .nav-right {
-  margin-left: auto;
+  justify-self: end;
   display: flex;
   gap: 1rem;
 }
@@ -63,8 +74,13 @@ import { RouterLink, RouterView } from 'vue-router';
   color: inherit;
 }
 
+.is-active {
+  font-weight: 700;
+}
+
 .main {
   flex: 1;
-  padding: 1rem;
+  display: flex;
+  padding: 0;
 }
 </style>
