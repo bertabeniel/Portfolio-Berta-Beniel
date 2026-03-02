@@ -25,7 +25,10 @@ import { RouterLink, RouterView } from 'vue-router';
       <RouterView />
     </main>
 
-    <footer class="footer">Portfolio creativo - 2026</footer>
+    <footer class="footer">
+      <span>Berta Beniel</span>
+      <span>Portfolio creativo - 2026</span>
+    </footer>
   </div>
 </template>
 
@@ -34,19 +37,24 @@ import { RouterLink, RouterView } from 'vue-router';
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #FFF1DF;
-  color: #43282e;
+  background: #F4F1EC;
+  color: #33131A;
 }
 
 .header {
   width: 100%;
-  padding: 2rem;
-  background: #C793AA;
+  padding: 1rem;
+  background: #E89EBA;
+  color: #290F15;
 }
 
 .footer {
   padding: 1rem 2rem;
-  background: #C793AA;
+  background: #E89EBA;
+  color: #290F15;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .nav {
@@ -70,12 +78,25 @@ import { RouterLink, RouterView } from 'vue-router';
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: 14px;
   text-decoration: none;
   color: inherit;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-link:not(.is-active):hover {
+  background: rgb(79 31 50 / 40%);
 }
 
 .is-active {
-  font-weight: 700;
+  font-family: "NeueHaas65", sans-serif;
+  font-weight: 600;
+  background: #4F1F32;
+  color: #FCF4E3;
 }
 
 .main {

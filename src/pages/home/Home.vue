@@ -1,43 +1,46 @@
 <script lang="ts" setup>
-import Autoplay from "embla-carousel-autoplay";
-import { Carousel, CarouselContent, CarouselItem } from "../../components/ui/carousel";
-
-const images = [
-  "/imagenes/carousel/82aba22a960903ef75b384780a91c4dc.jpg",
-  "/imagenes/carousel/chicas.jpg",
-  "/imagenes/carousel/descarga%20(2).jpg",
-  "/imagenes/carousel/limones.jpg",
-  "/imagenes/carousel/mar.jpg",
-  "/imagenes/carousel/vinos.jpg",
+const fotos = [
+  "/imagenes/home/1.png",
+  "/imagenes/home/2.png",
+  "/imagenes/home/3.png",
+  "/imagenes/home/4.png",
+  "/imagenes/home/5.png",
+  "/imagenes/home/6.png",
+  "/imagenes/home/7.png",
+  "/imagenes/home/8.png",
+  "/imagenes/home/9.png",
+  "/imagenes/home/10.png",
 ];
 
-const autoplayPlugin = Autoplay({
-  delay: 6000,
-  stopOnInteraction: false,
-});
+const getTilt = (index: number) => {
+  const pattern = [-6, 4, 0, -3, 6, 1];
+  return pattern[index % pattern.length];
+};
+
+const getShiftY = (index: number) => {
+  const pattern = [6, 0, 10, 2, 8, 0];
+  return pattern[index % pattern.length];
+};
 </script>
 
 <template>
   <section class="home">
-    <Carousel
-      class="carousel"
-      :opts="{
-        align: 'start',
-        loop: true,
-        dragFree: true,
-      }"
-      :plugins="[autoplayPlugin]"
-    >
-      <CarouselContent class="-ml-3">
-        <CarouselItem
-          v-for="(image, index) in images"
-          :key="index"
-          class="pl-3 basis-[40%]"
-        >
-          <img :src="image" alt="Slide del portfolio" class="slide-image" draggable="false" />
-        </CarouselItem>
-      </CarouselContent>
-    </Carousel>
+    <div class="gallery-wrap">
+      <div class="gallery-track">
+        <img
+          v-for="(foto, index) in fotos"
+          :key="foto"
+          :src="foto"
+          :alt="`Imagen ${index + 1}`"
+          class="photo"
+          :style="{
+            '--tilt': `${getTilt(index)}deg`,
+            '--shift-y': `${getShiftY(index)}px`,
+          }"
+          draggable="false"
+        />
+      </div>
+    </div>
 
     <h1 class="title">Portfolio creativo</h1>
   </section>
@@ -45,45 +48,76 @@ const autoplayPlugin = Autoplay({
 
 <style scoped>
 .home {
+  --gallery-shift: 1.6rem;
+  --gallery-end-space: 1.2rem;
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  padding: 1.5rem 0 1.25rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.5rem 2rem 1.25rem;
 }
 
-.carousel {
-  margin-top: 1.6rem;
-  width: min(1560px, 100%);
-  padding-left: 2rem;
-  padding-right: 2rem;
+.gallery-wrap {
+  width: calc(100% + 4rem);
+  margin-left: calc(50% - 50vw);
+  overflow-x: hidden;
+  overflow-y: visible;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
 }
 
-.slide-image {
-  width: 100%;
-  aspect-ratio: 16 / 9;
+.gallery-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding-left: 0.2rem;
+  transform: translateX(calc(var(--gallery-shift) * -1));
+}
+
+.gallery-track::after {
+  content: "";
+  flex: 0 0 calc(var(--gallery-shift) + var(--gallery-end-space));
+}
+
+.photo {
+  width: clamp(210px, 22vw, 350px);
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: 16px;
-  display: block;
+  border-radius: 0;
   user-select: none;
   -webkit-user-drag: none;
+  margin-left: -40px;
+  transition: transform 0.22s ease, z-index 0.22s ease;
+  transform-origin: center center;
+  position: relative;
+  transform: rotate(var(--tilt)) translateY(var(--shift-y)) scale(1);
+}
+
+.photo:first-child {
+  margin-left: 0;
+}
+
+.photo:hover {
+  transform: rotate(var(--tilt)) translateY(var(--shift-y)) scale(1.1);
+  z-index: 3;
 }
 
 .title {
-  margin-top: auto;
-  padding-left: 2rem;
-  padding-bottom: 1.25rem;
-  font-size: clamp(2.2rem, 5.3vw, 4rem);
+  font-size: clamp(4rem, 8vw, 8.2rem);
   line-height: 1;
 }
 
 @media (max-width: 700px) {
-  .carousel {
+  .home {
     padding-left: 1rem;
     padding-right: 1rem;
   }
 
-  .title {
-    padding-left: 1rem;
+  .photo {
+    width: clamp(180px, 42vw, 260px);
+    margin-left: -26px;
   }
 }
 </style>

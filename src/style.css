@@ -4,16 +4,23 @@
 @custom-variant dark (&:is(.dark *));
 
 @font-face {
-  font-family: "Montserrat";
-  src: url("/fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
-  font-weight: 100 900;
+  font-family: "NeueHaas55";
+  src: url("/fonts/neuehaasgrotdispround-55roman-trial.otf") format("opentype");
+  font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
-  font-family: "AlteHaasGroteskBold";
-  src: url("/fonts/AlteHaasGroteskBold.ttf") format("truetype");
-  font-weight: 700;
+  font-family: "NeueHaas65";
+  src: url("/fonts/neuehaasgrotdispround-65medium-trial.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Bethany";
+  src: url("/fonts/Bethany Elingston.otf") format("opentype");
+  font-weight: 400;
   font-style: normal;
 }
 
@@ -57,7 +64,7 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
+  --background: #FCF4E3;
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -131,6 +138,7 @@
   body {
     @apply bg-background text-foreground;
     margin: 0;
+    font-family: "NeueHaas55", sans-serif;
   }
 
   p,
@@ -144,7 +152,7 @@
   small,
   nav,
   footer {
-    font-family: "Montserrat", sans-serif;
+    font-family: "NeueHaas55", sans-serif;
   }
 
   h1,
@@ -153,8 +161,15 @@
   h4,
   h5,
   h6 {
-    font-family: "AlteHaasGroteskBold", sans-serif;
-    font-weight: 700;
+    font-family: "Bethany", sans-serif;
+    font-weight: 400;
+  }
+
+  b,
+  strong {
+    font-family: "NeueHaas65", sans-serif;
+    font-weight: 600;
   }
 }
+
 
