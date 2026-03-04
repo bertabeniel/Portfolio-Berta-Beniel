@@ -1,20 +1,23 @@
 <script setup lang="ts">
 import type { ComponentPublicInstance } from "vue";
 import { nextTick, onBeforeUnmount, onBeforeUpdate, onMounted, ref } from "vue";
+import { RouterLink } from "vue-router";
 
 const trabajos = [
-  { id: 1, titulo: "Ilustracion narrativa", foto: "/imagenes/home/1.png" },
-  { id: 2, titulo: "Campana intergeneracional", foto: "/imagenes/home/2.png" },
-  { id: 3, titulo: "Cortometraje ODS", foto: "/imagenes/home/3.png" },
-  { id: 4, titulo: "Encargos", foto: "/imagenes/home/4.png" },
-  { id: 5, titulo: "Kaoka brand", foto: "/imagenes/home/5.png" },
-  { id: 6, titulo: "Ilustracion secuencial", foto: "/imagenes/home/6.png" },
+  { id: 1, titulo: "ILUSTRACIÓN NARRATIVA", subtitulo: "Ilustración, lenguajes y técnicas", fecha: "Diciembre 2025", foto: "/imagenes/home/1.png" },
+  { id: 2, titulo: "CAMPAÑA INTERGENERACIONAL", subtitulo: "Proyecto transversal", fecha: "Enero 2026", foto: "/imagenes/home/2.png" },
+  { id: 3, titulo: "CORTOMETRAJE ODS", subtitulo: "Medios audiovisuales", fecha: "Noviembre 2025", foto: "/imagenes/home/3.png" },
+  { id: 4, titulo: "ENCARGOS PERSONALES", subtitulo: "Proyecto personal", fecha: "2022 - Hoy", foto: "/imagenes/home/4.png" },
+  { id: 5, titulo: "KAOKA BRAND", subtitulo: "Fundamentos del diseño", fecha: "Abril 2025", foto: "/imagenes/home/5.png" },
+  { id: 6, titulo: "ILUSTRACIÓN SECUENCIAL", subtitulo: "Ilustración, lenguajes y técnicas", fecha: "Noviembre 2025", foto: "/imagenes/home/6.png" },
 ];
 
 const getPhotoTilt = (index: number) => {
   const pattern = [-4, 6, 0, -6, 4, 2];
   return pattern[index % pattern.length];
 };
+
+const getTitleLines = (title: string) => title.trim().split(/\s+/);
 
 const titleRefs = ref<HTMLElement[]>([]);
 const setTitleRef = (
@@ -25,8 +28,8 @@ const setTitleRef = (
 };
 
 const fitTitle = (el: HTMLElement) => {
-  const maxSize = 14;
-  const minSize = 8;
+  const maxSize = 18;
+  const minSize = 11;
   let size = maxSize;
   el.style.fontSize = `${size}px`;
 
@@ -64,30 +67,46 @@ onBeforeUnmount(() => {
     <h2 class="title">Proyectos</h2>
 
     <div class="grid">
-      <article v-for="(trabajo, index) in trabajos" :key="trabajo.id" class="project-folder">
-        <div class="paper paper-back"></div>
-        <div class="paper paper-front"></div>
-        <div class="inner-paper">
-          <span>Proyecto personal</span>
-        </div>
-
-        <img
-          :src="trabajo.foto"
-          :alt="`Imagen de ${trabajo.titulo}`"
-          class="project-photo"
-          :style="{ '--photo-tilt': `${getPhotoTilt(index)}deg` }"
-          draggable="false"
-        />
-
-        <div class="folder-body">
-          <div class="folder-notch"></div>
-          <div class="folder-sheet"></div>
-          <div class="folder-label">
-            <p :ref="setTitleRef" class="folder-title">{{ trabajo.titulo }}</p>
-            <p class="folder-date">Mayo 2025</p>
+      <RouterLink
+        v-for="(trabajo, index) in trabajos"
+        :key="trabajo.id"
+        :to="`/proyectos/${trabajo.id}`"
+        class="project-folder-link"
+      >
+        <article class="project-folder">
+          <div class="paper paper-back"></div>
+          <div class="paper paper-front"></div>
+          <div class="inner-paper">
+            <span>{{ trabajo.subtitulo }}</span>
           </div>
-        </div>
-      </article>
+
+          <img
+            :src="trabajo.foto"
+            :alt="`Imagen de ${trabajo.titulo}`"
+            class="project-photo"
+            :style="{ '--photo-tilt': `${getPhotoTilt(index)}deg` }"
+            draggable="false"
+          />
+
+          <div class="folder-body">
+            <div class="folder-notch"></div>
+            <div class="folder-sheet"></div>
+            <div class="folder-label">
+              <p :ref="setTitleRef" class="folder-title">
+                <span
+                  v-for="(line, i) in getTitleLines(trabajo.titulo)"
+                  :key="`${trabajo.id}-${i}`"
+                  class="title-line"
+                >
+                  {{ line }}
+                </span>
+              </p>
+              <p class="folder-date">{{ trabajo.fecha }}</p>
+              <span class="folder-date-line"></span>
+            </div>
+          </div>
+        </article>
+      </RouterLink>
     </div>
   </section>
 </template>
@@ -119,6 +138,11 @@ onBeforeUnmount(() => {
   padding-top: 1.8rem;
   transform: scale(0.84);
   transform-origin: top center;
+}
+
+.project-folder-link {
+  text-decoration: none;
+  color: inherit;
 }
 
 .paper {
@@ -216,9 +240,8 @@ onBeforeUnmount(() => {
 }
 
 .folder-title {
-  font-family: "NeueHaas65", sans-serif;
-  font-size: 0.88rem;
-  text-transform: uppercase;
+  font-family: "NeueHaas55", sans-serif;
+  font-size: 1.48rem;
   letter-spacing: 0.02em;
   color: #fcf4e3;
   line-height: 1.15;
@@ -229,11 +252,22 @@ onBeforeUnmount(() => {
   margin: 0 auto;
 }
 
+.title-line {
+  display: block;
+}
+
 .folder-date {
-  margin-top: 0.4rem;
+  margin-top: 0.75rem;
   font-size: 0.78rem;
   font-family: "Bethany", sans-serif;
   color: rgb(252 244 227 / 85%);
+}
+
+.folder-date-line {
+  display: block;
+  width: 78%;
+  margin: 0.35rem auto 0;
+  border-top: 1px solid rgb(252 244 227 / 55%);
 }
 
 @media (min-width: 640px) {
