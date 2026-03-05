@@ -10,13 +10,12 @@ import {
 } from "@/components/ui/carousel";
 
 const route = useRoute();
-
 const toPublicUrl = (path: string) => encodeURI(path);
 
 const proyectos = [
   {
     id: "1",
-    titulo: "Ilustracion narrativa",
+    titulo: "Ilustración narrativa",
     texto: [
       "Este proyecto forma parte de la asignatura Ilustración, lenguajes y técnicas de segundo curso. El encargo consistía en desarrollar una propuesta completa de ilustración narrativa a partir de una selección de libros. Cada estudiante debía elegir una obra y crear su interpretación visual del universo del libro.",
       "En mi caso, elegí Mujercitas, una de mis novelas favoritas, porque me interesaba trabajar desde un vínculo personal con la historia y sus personajes. El proyecto incluía el diseño integral de la cubierta (portada, contraportada y lomo), las guardas y dos ilustraciones interiores: una a doble página y otra a página completa.",
@@ -33,7 +32,7 @@ const proyectos = [
   },
   {
     id: "2",
-    titulo: "Campana intergeneracional",
+    titulo: "Campaña intergeneracional",
     texto: [
       "Este proyecto grupal consistía en desarrollar una campaña intergeneracional con el objetivo de conectar a jóvenes y personas mayores, fomentando el diálogo y el intercambio de experiencias entre ambas generaciones.",
       "Trabajamos en un equipo de cuatro personas y desarrollamos la campaña de manera integral, adaptándola a distintos formatos y soportes: cartelería, folletos informativos, contenido para redes sociales (posts y reels de Instagram), un vídeo promocional y una pieza audiovisual pensada para una parada de autobús, entre otros.",
@@ -41,8 +40,6 @@ const proyectos = [
       "Este proyecto me permitió trabajar desde una perspectiva más estratégica, entendiendo la importancia del concepto y del mensaje, pero también del diseño como herramienta para generar conexión emocional entre públicos muy distintos.",
     ],
     imagenes: [
-      "/imagenes/proyectos/campaña intergeneracional/Cartel.png",
-      "/imagenes/proyectos/campaña intergeneracional/Mockup Folleto portada y parte de atrás.png",
       "/imagenes/proyectos/campaña intergeneracional/Mupi.png",
       "/imagenes/proyectos/campaña intergeneracional/Post campaña intergeneracional-01.png",
     ],
@@ -61,11 +58,16 @@ const proyectos = [
     id: "4",
     titulo: "Encargos",
     texto: [
-      "A lo largo de varios años he trabajado realizando encargos personales de ilustración a lápiz.",
-      "Cada proyecto nace de la idea o concepto del cliente, y mi objetivo es transformarlo en una pieza única, ya sea a partir de fotografías o de descripciones e ideas que me envían.",
-      "Estos encargos me han permitido explorar distintos estilos y temas, y aprender a adaptar mi proceso creativo a las necesidades de cada cliente, manteniendo siempre un lenguaje visual propio y cuidado.",
+      "Desde hace varios años realizo encargos personales de ilustración a lápiz, trabajando de manera directa con cada cliente para crear piezas únicas y personalizadas. La mayoría de los encargos parten de fotografías, aunque en muchos casos también desarrollo la ilustración a partir de ideas o conceptos que me proponen.",
+      "Me encargo de todo el proceso: desde la interpretación de la referencia hasta el acabado final, cuidando especialmente los detalles, las texturas y la expresión. Al tratarse de trabajos personalizados, cada ilustración implica una adaptación distinta, tanto a nivel técnico como creativo.",
+      "Estos encargos me han permitido consolidar mi estilo y, al mismo tiempo, aprender a escuchar y traducir visualmente lo que cada persona quiere transmitir. Además, trabajar con clientes reales me ha dado experiencia en gestión, comunicación y responsabilidad profesional.",
     ],
-    imagenes: ["/imagenes/home/4.png", "/imagenes/home/8.png", "/imagenes/home/9.png"],
+    imagenes: [
+      "/imagenes/proyectos/encargos/encargo ana.jpg",
+      "/imagenes/proyectos/encargos/IMG_5204.heic",
+      "/imagenes/proyectos/encargos/IMG_5461.HEIC",
+      "/imagenes/proyectos/encargos/IMG_6783.heic",
+    ],
   },
   {
     id: "5",
@@ -75,11 +77,19 @@ const proyectos = [
       "La propuesta giraba en torno a un personaje central que reflejaba la esencia de cada sabor, aportando coherencia y personalidad a toda la línea de productos. Diseñamos tanto las tabletas de chocolate como diversos mockups, materiales promocionales (carteles, bolsa, stories de Instagram) y elementos digitales, creando una experiencia de marca consistente y atractiva.",
       "El proyecto me permitió combinar creatividad e ilustración con diseño aplicado al branding, explorando cómo un concepto divertido puede trasladarse de manera profesional a distintos formatos.",
     ],
-    imagenes: ["/imagenes/home/5.png", "/imagenes/home/10.png", "/imagenes/home/1.png"],
+    imagenes: [
+      "/imagenes/proyectos/kaoka brand/Historia bus.PNG",
+      "/imagenes/proyectos/kaoka brand/Historia muchas tabletas.JPG",
+      "/imagenes/proyectos/kaoka brand/mockup-Pacdora (3) copia.PNG",
+      "/imagenes/proyectos/kaoka brand/mockup-Pacdora (4).PNG",
+      "/imagenes/proyectos/kaoka brand/mockup-Pacdora 3.PNG",
+      "/imagenes/proyectos/kaoka brand/mockup-Pacdora copia.PNG",
+      "/imagenes/proyectos/kaoka brand/mockup-Pacdora.PNG",
+    ],
   },
   {
     id: "6",
-    titulo: "Ilustracion secuencial",
+    titulo: "Ilustración secuencial",
     texto: [
       "Proyecto individual de la asignatura Ilustración, lenguajes y técnicas, centrado en la creación de un cómic a partir de una anécdota personal. La propuesta incluía desarrollar todo el proceso creativo: desde el storyboard y la hoja de personajes hasta la narrativa visual final.",
       "Mi cómic parte de una experiencia propia, reinterpretada y ampliada para construir una historia coherente y emotiva. El trabajo combina el dibujo en papel en blanco y negro con la pintura digital, permitiendo explorar distintos recursos visuales y estilos narrativos.",
@@ -129,9 +139,9 @@ const proyecto = computed(() =>
 
 <style scoped>
 .detalle {
-  width: min(1180px, 100%);
-  margin: 0 auto;
-  padding: 2rem;
+  width: 100%;
+  margin: 0;
+  padding: 2rem 1.2rem 2rem 0.9rem;
 }
 
 .card {
@@ -148,20 +158,28 @@ const proyecto = computed(() =>
 }
 
 .content {
-  padding: 1.4rem;
+  padding: 1.2rem 1.1rem 1.4rem 0.6rem;
   display: grid;
-  grid-template-columns: minmax(320px, 1fr) minmax(380px, 1.1fr);
-  gap: 1.8rem;
+  grid-template-columns: minmax(520px, 1.2fr) minmax(340px, 0.9fr);
+  gap: 2.2rem;
   align-items: start;
 }
 
 .left {
-  padding-top: 0.1rem;
+  padding-top: 2.2rem;
+  padding-left: 3.2rem;
   text-align: left;
+  max-width: 700px;
+  justify-self: start;
 }
 
 .right {
   min-width: 0;
+  width: min(560px, 100%);
+  justify-self: end;
+  align-self: center;
+  margin-top: 1.6rem;
+  margin-right: 2rem;
 }
 
 .carousel-wrap {
@@ -179,6 +197,7 @@ const proyecto = computed(() =>
   margin-bottom: 0.8rem;
   line-height: 1.55;
   color: #4f1f32;
+  max-width: 60ch;
 }
 
 .description:last-child {
@@ -188,6 +207,16 @@ const proyecto = computed(() =>
 @media (max-width: 900px) {
   .content {
     grid-template-columns: 1fr;
+    gap: 1.2rem;
+    padding: 1rem;
+  }
+
+  .right {
+    width: 100%;
+    justify-self: stretch;
+    align-self: stretch;
+    margin-top: 0;
+    margin-right: 0;
   }
 }
 </style>
