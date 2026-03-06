@@ -4,12 +4,19 @@ import { nextTick, onBeforeUnmount, onBeforeUpdate, onMounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 
 const trabajos = [
-  { id: 1, titulo: "ILUSTRACIÓN NARRATIVA", subtitulo: "Ilustración, lenguajes y técnicas", fecha: "Diciembre 2025", foto: "/imagenes/home/1.png" },
-  { id: 2, titulo: "CAMPAÑA INTERGENERACIONAL", subtitulo: "Proyecto transversal", fecha: "Enero 2026", foto: "/imagenes/home/2.png" },
-  { id: 3, titulo: "CORTOMETRAJE ODS", subtitulo: "Medios audiovisuales", fecha: "Noviembre 2025", foto: "/imagenes/home/3.png" },
-  { id: 4, titulo: "ENCARGOS PERSONALES", subtitulo: "Proyecto personal", fecha: "2022 - Hoy", foto: "/imagenes/home/4.png" },
-  { id: 5, titulo: "KAOKA BRAND", subtitulo: "Fundamentos del diseño", fecha: "Abril 2025", foto: "/imagenes/home/5.png" },
-  { id: 6, titulo: "ILUSTRACIÓN SECUENCIAL", subtitulo: "Ilustración, lenguajes y técnicas", fecha: "Noviembre 2025", foto: "/imagenes/home/6.png" },
+  { id: 1, titulo: "ILUSTRACIÓN NARRATIVA", subtitulo: "Ilustración, lenguajes y técnicas", fecha: "Diciembre 2025", foto: "/imagenes/proyectos/ilustracion narrativa/mockupportada desde arriba.png" },
+  { id: 2, titulo: "CAMPAÑA INTERGENERACIONAL", subtitulo: "Proyecto transversal", fecha: "Enero 2026", foto: "/imagenes/proyectos/campaña intergeneracional/Post campaña intergeneracional-01.png" },
+  { id: 3, titulo: "CORTOMETRAJE ODS", subtitulo: "Medios audiovisuales", fecha: "Noviembre 2025", foto: "/imagenes/proyectos/corto/corto.jpeg" },
+  { id: 4, titulo: "ENCARGOS PERSONALES", subtitulo: "Proyecto personal", fecha: "2022 - Hoy", foto: "/imagenes/proyectos/encargos/IMG_6783.png" },
+  { id: 5, titulo: "KAOKA BRAND", subtitulo: "Fundamentos del diseño", fecha: "Abril 2025", foto: "/imagenes/proyectos/kaoka brand/mockup-Pacdora copia.PNG" },
+  {
+    id: 6,
+    titulo: "ILUSTRACIÓN SECUENCIAL",
+    subtitulo: "Ilustración, lenguajes y técnicas",
+    fecha: "Noviembre 2025",
+    foto: "/imagenes/proyectos/ilustración secuencial/Ilustración_sin_título.png",
+    fotoVertical: true,
+  },
 ];
 
 const getPhotoTilt = (index: number) => {
@@ -83,8 +90,11 @@ onBeforeUnmount(() => {
           <img
             :src="trabajo.foto"
             :alt="`Imagen de ${trabajo.titulo}`"
-            class="project-photo"
-            :style="{ '--photo-tilt': `${getPhotoTilt(index)}deg` }"
+            :class="['project-photo', { 'project-photo-vertical': trabajo.fotoVertical }]"
+            :style="{
+              '--photo-tilt': `${getPhotoTilt(index)}deg`,
+              '--photo-rotation': trabajo.fotoVertical ? '90deg' : '0deg',
+            }"
             draggable="false"
           />
 
@@ -169,17 +179,26 @@ onBeforeUnmount(() => {
   right: 1.8rem;
   width: 40%;
   aspect-ratio: 3 / 4;
-  object-fit: cover;
+  object-fit: contain;
+  background: #f4f1ec;
   z-index: 1;
-  transform: rotate(var(--photo-tilt));
+  transform: rotate(calc(var(--photo-tilt) + var(--photo-rotation, 0deg)));
   transition: top 0.28s ease, transform 0.28s ease;
   user-select: none;
   -webkit-user-drag: none;
 }
 
+.project-photo-vertical {
+  width: 35%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: #f4f1ec;
+}
+
 .project-folder:hover .project-photo {
   top: -62px;
-  transform: rotate(var(--photo-tilt)) scale(1.02);
+  transform: rotate(calc(var(--photo-tilt) + var(--photo-rotation, 0deg)))
+    scale(1.02);
 }
 
 .folder-body {

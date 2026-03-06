@@ -22,10 +22,10 @@ const proyectos = [
       "A lo largo del proceso trabajé la coherencia visual entre todos los elementos, buscando que cada pieza formara parte de un mismo lenguaje gráfico y reforzara el tono narrativo de la obra. Mi intención fue capturar la sensibilidad de la historia y trasladarla a una propuesta visual que acompañara el ritmo y la emoción del relato.",
     ],
     imagenes: [
+      "/imagenes/proyectos/ilustracion narrativa/mockupportada desde arriba.png",
       "/imagenes/proyectos/ilustracion narrativa/doblepagina real mockup bueno.png",
       "/imagenes/proyectos/ilustracion narrativa/doblepaginamockup.png",
       "/imagenes/proyectos/ilustracion narrativa/guarda mockup bueno.png",
-      "/imagenes/proyectos/ilustracion narrativa/mockupportada desde arriba.png",
       "/imagenes/proyectos/ilustracion narrativa/portada y pagina simple.png",
       "/imagenes/proyectos/ilustracion narrativa/portadacontraportada mockup.png",
     ],
@@ -40,8 +40,10 @@ const proyectos = [
       "Este proyecto me permitió trabajar desde una perspectiva más estratégica, entendiendo la importancia del concepto y del mensaje, pero también del diseño como herramienta para generar conexión emocional entre públicos muy distintos.",
     ],
     imagenes: [
-      "/imagenes/proyectos/campaña intergeneracional/Mupi.png",
+      "/imagenes/proyectos/campaña intergeneracional/Cartel animado Grupo 6.gif",
       "/imagenes/proyectos/campaña intergeneracional/Post campaña intergeneracional-01.png",
+      "/imagenes/proyectos/campaña intergeneracional/Cartel Grupo 6.png",
+      "/imagenes/proyectos/campaña intergeneracional/Mockup Folleto portada y parte de atrás.png",
     ],
   },
   {
@@ -52,6 +54,7 @@ const proyectos = [
       "Nuestro equipo decidió trabajar en torno al trabajo digno y la precariedad laboral, mostrando cómo las expectativas sobre el futuro muchas veces chocan con una realidad económica compleja. La historia sigue a una niña que imagina su vida adulta y cómo esa visión se contrapone con la realidad marcada por la inestabilidad laboral, la dificultad de acceso a la vivienda y la frustración de no cumplir sus sueños.",
       "Fue un proyecto grupal en el que asumí el rol de actriz y directora creativa, trabajando en la construcción del enfoque narrativo y visual, así como en transmitir emocionalmente el contraste entre ilusión y realidad.",
     ],
+    videoUrl: "https://www.youtube.com/embed/9U0Chy5nyZ4",
     imagenes: ["/imagenes/home/3.png", "/imagenes/home/6.png", "/imagenes/home/7.png"],
   },
   {
@@ -63,10 +66,9 @@ const proyectos = [
       "Estos encargos me han permitido consolidar mi estilo y, al mismo tiempo, aprender a escuchar y traducir visualmente lo que cada persona quiere transmitir. Además, trabajar con clientes reales me ha dado experiencia en gestión, comunicación y responsabilidad profesional.",
     ],
     imagenes: [
-      "/imagenes/proyectos/encargos/encargo ana.jpg",
-      "/imagenes/proyectos/encargos/IMG_5204.heic",
-      "/imagenes/proyectos/encargos/IMG_5461.HEIC",
-      "/imagenes/proyectos/encargos/IMG_6783.heic",
+      "/imagenes/proyectos/encargos/IMG_6783.png",
+      "/imagenes/proyectos/encargos/IMG_5204.png",
+      "/imagenes/proyectos/encargos/IMG_5461.png",
     ],
   },
   {
@@ -78,12 +80,12 @@ const proyectos = [
       "El proyecto me permitió combinar creatividad e ilustración con diseño aplicado al branding, explorando cómo un concepto divertido puede trasladarse de manera profesional a distintos formatos.",
     ],
     imagenes: [
+      "/imagenes/proyectos/kaoka brand/mockup-Pacdora copia.PNG",
       "/imagenes/proyectos/kaoka brand/Historia bus.PNG",
       "/imagenes/proyectos/kaoka brand/Historia muchas tabletas.JPG",
       "/imagenes/proyectos/kaoka brand/mockup-Pacdora (3) copia.PNG",
       "/imagenes/proyectos/kaoka brand/mockup-Pacdora (4).PNG",
       "/imagenes/proyectos/kaoka brand/mockup-Pacdora 3.PNG",
-      "/imagenes/proyectos/kaoka brand/mockup-Pacdora copia.PNG",
       "/imagenes/proyectos/kaoka brand/mockup-Pacdora.PNG",
     ],
   },
@@ -117,10 +119,28 @@ const proyecto = computed(() =>
         </div>
 
         <div class="right">
-          <Carousel class="carousel-wrap">
+          <div v-if="proyecto.id === '3' && proyecto.videoUrl" class="video-wrap">
+            <iframe
+              :src="proyecto.videoUrl"
+              :title="`Video de ${proyecto.titulo}`"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <Carousel v-else class="carousel-wrap" :opts="{ align: 'start', duration: 24 }">
             <CarouselContent>
               <CarouselItem v-for="(imagen, index) in proyecto.imagenes" :key="index">
-                <img :src="toPublicUrl(imagen)" :alt="`${proyecto.titulo} ${index + 1}`" class="cover" />
+                <img
+                  :src="toPublicUrl(imagen)"
+                  :alt="`${proyecto.titulo} ${index + 1}`"
+                  :loading="index <= 1 ? 'eager' : 'lazy'"
+                  :fetchpriority="index === 0 ? 'high' : 'auto'"
+                  decoding="async"
+                  class="cover"
+                />
               </CarouselItem>
             </CarouselContent>
             <CarouselPrevious />
@@ -152,9 +172,11 @@ const proyecto = computed(() =>
 .cover {
   width: 100%;
   max-height: 520px;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   border-radius: 12px;
+  will-change: transform;
+  background: #f4f1ec;
 }
 
 .content {
@@ -184,6 +206,21 @@ const proyecto = computed(() =>
 
 .carousel-wrap {
   width: 100%;
+}
+
+.video-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
 .title {
