@@ -7,7 +7,7 @@ import { RouterLink, RouterView } from 'vue-router';
     <header class="header">
       <nav class="nav">
         <div class="nav-left">
-          <RouterLink to="/sobre-mi" class="nav-link" active-class="is-active">About me</RouterLink>
+          <RouterLink to="/sobre-mi" class="nav-link" active-class="is-active">Sobre mí</RouterLink>
         </div>
 
         <div class="nav-center">
