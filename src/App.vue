@@ -1,4 +1,5 @@
 ﻿<script setup lang="ts">
+import { Instagram, Mail, Music2 } from 'lucide-vue-next';
 import { RouterLink, RouterView } from 'vue-router';
 </script>
 
@@ -26,7 +27,20 @@ import { RouterLink, RouterView } from 'vue-router';
     </main>
 
     <footer class="footer">
-      <span>Berta Beniel</span>
+      <div class="footer-social">
+        <a href="https://instagram.com/bertadibuixa" target="_blank" rel="noopener noreferrer" class="social-link">
+          <Instagram :size="18" />
+          <span>@bertadibuixa</span>
+        </a>
+        <a href="https://www.tiktok.com/@bertabenieel_" target="_blank" rel="noopener noreferrer" class="social-link">
+          <Music2 :size="18" />
+          <span>@bertabenieel_</span>
+        </a>
+        <a href="mailto:bertabeniel@gmail.com" class="social-link">
+          <Mail :size="18" />
+          <span>bertabeniel@gmail.com</span>
+        </a>
+      </div>
       <span>Portfolio creativo - 2026</span>
     </footer>
   </div>
@@ -55,6 +69,29 @@ import { RouterLink, RouterView } from 'vue-router';
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: opacity 0.18s ease;
+}
+
+.social-link:hover {
+  opacity: 0.75;
 }
 
 .nav {
