@@ -8,7 +8,7 @@ const trabajos = [
   { id: 2, titulo: "CAMPAÑA INTERGENERACIONAL", subtitulo: "Proyecto transversal", fecha: "Enero 2026", foto: "/imagenes/proyectos/campaña intergeneracional/Post campaña intergeneracional-01.png" },
   { id: 3, titulo: "CORTOMETRAJE ODS", subtitulo: "Medios audiovisuales", fecha: "Noviembre 2025", foto: "/imagenes/proyectos/corto/corto.jpeg" },
   { id: 4, titulo: "ENCARGOS PERSONALES", subtitulo: "Proyecto personal", fecha: "2022 - Hoy", foto: "/imagenes/proyectos/encargos/IMG_6783.png" },
-  { id: 5, titulo: "KAOKA BRAND", subtitulo: "Fundamentos del diseño", fecha: "Abril 2025", foto: "/imagenes/proyectos/kaoka brand/mockup-Pacdora copia.PNG" },
+  { id: 5, titulo: "KAOKA BRAND", subtitulo: "Fundamentos del diseño", fecha: "Abril 2025", foto: "/imagenes/proyectos/kaoka brand/mockup-Pacdora copia.png" },
   {
     id: 6,
     titulo: "ILUSTRACIÓN SECUENCIAL",
@@ -70,27 +70,30 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="proyectos">
-    <h2 class="title">Proyectos</h2>
+  <section class="proyectos mx-auto min-h-full w-full max-w-[1200px] bg-[#f4f1ec] px-8 pt-8 pb-10">
+    <h2 class="title mb-8 text-[2.2rem] text-[#fcf4e3]">Proyectos</h2>
 
-    <div class="grid">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(330px,1fr))] gap-y-8 gap-x-7">
       <RouterLink
         v-for="(trabajo, index) in trabajos"
         :key="trabajo.id"
         :to="`/proyectos/${trabajo.id}`"
-        class="project-folder-link"
+        class="project-folder-link text-inherit no-underline"
       >
-        <article class="project-folder">
-          <div class="paper paper-back"></div>
-          <div class="paper paper-front"></div>
-          <div class="inner-paper">
+        <article class="project-folder relative min-h-[320px] origin-top scale-[0.84] pt-7 min-[640px]:min-h-[390px]">
+          <div class="paper paper-back absolute left-7 h-[106px] w-[54%] bg-[#f5f1ea]"></div>
+          <div class="paper paper-front absolute left-10 h-[106px] w-[54%] bg-[#f5f1ea]"></div>
+          <div class="inner-paper absolute left-11 top-12 h-[32%] w-[70%] bg-[#fffdf9]">
             <span>{{ trabajo.subtitulo }}</span>
           </div>
 
           <img
             :src="trabajo.foto"
             :alt="`Imagen de ${trabajo.titulo}`"
-            :class="['project-photo', { 'project-photo-vertical': trabajo.fotoVertical }]"
+            :class="[
+              'project-photo absolute right-7 top-0 z-[1] w-[40%] aspect-[3/4] bg-[#f4f1ec] object-contain transition-transform duration-300',
+              { 'project-photo-vertical': trabajo.fotoVertical },
+            ]"
             :style="{
               '--photo-tilt': `${getPhotoTilt(index)}deg`,
               '--photo-rotation': trabajo.fotoVertical ? '90deg' : '0deg',

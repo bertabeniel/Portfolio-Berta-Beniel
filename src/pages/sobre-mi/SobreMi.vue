@@ -47,17 +47,17 @@ const aboutSections = [
 </script>
 
 <template>
-  <section class="sobre-mi">
-    <div class="photo-wrapper">
+  <section class="w-full m-0 p-0 grid grid-cols-1 gap-0 lg:min-h-screen lg:grid-cols-2">
+    <div class="min-h-[50vh] w-full lg:min-h-screen">
       <img
-        src="/imagenes/about me/yo petit.jpg"
+        src="/imagenes/about me/about me.png"
         alt="Foto de Berta Beniel"
-        class="photo"
+        class="block w-full h-full object-contain"
       />
     </div>
 
-    <div class="info">
-      <h2 class="title">Sobre mí</h2>
+    <div class="grid gap-4 content-start py-8 lg:py-9">
+      <h2 class="px-[1.1rem] text-[2.25rem] font-bold">Sobre mí</h2>
       <Accordion type="single" collapsible class="w-full">
         <AccordionItem
           v-for="section in aboutSections"
@@ -84,40 +84,6 @@ const aboutSections = [
 </template>
 
 <style scoped>
-.sobre-mi {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-}
-
-.photo-wrapper {
-  min-height: 50vh;
-  width: 100%;
-}
-
-.photo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.info {
-  display: grid;
-  gap: 1rem;
-  align-content: start;
-  padding: 2rem 0;
-}
-
-.title {
-  font-size: 2.25rem;
-  font-weight: 700;
-  padding: 0 1.1rem;
-}
-
 .accordion-item {
   border-bottom-color: rgb(79 31 50 / 35%);
 }
@@ -143,20 +109,5 @@ const aboutSections = [
 
 .accordion-paragraph + .accordion-paragraph {
   margin-top: 0.9rem;
-}
-
-@media (min-width: 900px) {
-  .sobre-mi {
-    min-height: 100vh;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .photo-wrapper {
-    min-height: 100vh;
-  }
-
-  .info {
-    padding: 2.2rem 0;
-  }
 }
 </style>

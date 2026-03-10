@@ -4,39 +4,76 @@ import { RouterLink, RouterView } from 'vue-router';
 </script>
 
 <template>
-  <div class="layout">
-    <header class="header">
-      <nav class="nav">
-        <div class="nav-left">
-          <RouterLink to="/sobre-mi" class="nav-link" active-class="is-active">Sobre mí</RouterLink>
+  <div class="min-h-screen flex flex-col bg-[#F4F1EC] text-[#33131A]">
+    <header class="w-full p-4 bg-[#E89EBA] text-[#290F15]">
+      <nav class="grid grid-cols-[1fr_auto_1fr] items-center">
+        <div class="justify-self-start">
+          <RouterLink
+            to="/sobre-mi"
+            class="inline-flex items-center justify-center rounded-[14px] px-[0.8rem] py-[0.35rem] text-inherit no-underline transition-colors duration-200 hover:bg-[#4f1f32]/40"
+            active-class="is-active"
+          >
+            Sobre mí
+          </RouterLink>
         </div>
 
-        <div class="nav-center">
-          <RouterLink to="/" class="nav-link" exact-active-class="is-active">Home</RouterLink>
+        <div class="justify-self-center">
+          <RouterLink
+            to="/"
+            class="inline-flex items-center justify-center rounded-[14px] px-[0.8rem] py-[0.35rem] text-inherit no-underline transition-colors duration-200 hover:bg-[#4f1f32]/40"
+            exact-active-class="is-active"
+          >
+            Home
+          </RouterLink>
         </div>
 
-        <div class="nav-right">
-          <RouterLink to="/proyectos" class="nav-link" active-class="is-active">Proyectos</RouterLink>
-          <RouterLink to="/contactame" class="nav-link" active-class="is-active">Contáctame</RouterLink>
+        <div class="justify-self-end flex gap-4">
+          <RouterLink
+            to="/proyectos"
+            class="inline-flex items-center justify-center rounded-[14px] px-[0.8rem] py-[0.35rem] text-inherit no-underline transition-colors duration-200 hover:bg-[#4f1f32]/40"
+            active-class="is-active"
+          >
+            Proyectos
+          </RouterLink>
+          <RouterLink
+            to="/contactame"
+            class="inline-flex items-center justify-center rounded-[14px] px-[0.8rem] py-[0.35rem] text-inherit no-underline transition-colors duration-200 hover:bg-[#4f1f32]/40"
+            active-class="is-active"
+          >
+            Contáctame
+          </RouterLink>
         </div>
       </nav>
     </header>
 
-    <main class="main">
+    <main class="flex flex-1 p-0">
       <RouterView />
     </main>
 
-    <footer class="footer">
-      <div class="footer-social">
-        <a href="https://instagram.com/bertadibuixa" target="_blank" rel="noopener noreferrer" class="social-link">
+    <footer class="flex items-center justify-between gap-4 bg-[#E89EBA] px-8 py-4 text-[#290F15] flex-wrap">
+      <div class="flex items-center gap-4 flex-wrap">
+        <a
+          href="https://instagram.com/bertadibuixa"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-inherit no-underline text-[0.95rem] transition-opacity duration-200 hover:opacity-75"
+        >
           <Instagram :size="18" />
           <span>@bertadibuixa</span>
         </a>
-        <a href="https://www.tiktok.com/@bertabenieel_" target="_blank" rel="noopener noreferrer" class="social-link">
+        <a
+          href="https://www.tiktok.com/@bertabenieel_"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-inherit no-underline text-[0.95rem] transition-opacity duration-200 hover:opacity-75"
+        >
           <Music2 :size="18" />
           <span>@bertabenieel_</span>
         </a>
-        <a href="mailto:bertabeniel@gmail.com" class="social-link">
+        <a
+          href="mailto:bertabeniel@gmail.com"
+          class="inline-flex items-center gap-1.5 text-inherit no-underline text-[0.95rem] transition-opacity duration-200 hover:opacity-75"
+        >
           <Mail :size="18" />
           <span>bertabeniel@gmail.com</span>
         </a>
@@ -47,98 +84,10 @@ import { RouterLink, RouterView } from 'vue-router';
 </template>
 
 <style scoped>
-.layout {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: #F4F1EC;
-  color: #33131A;
-}
-
-.header {
-  width: 100%;
-  padding: 1rem;
-  background: #E89EBA;
-  color: #290F15;
-}
-
-.footer {
-  padding: 1rem 2rem;
-  background: #E89EBA;
-  color: #290F15;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.footer-social {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: inherit;
-  text-decoration: none;
-  font-size: 0.95rem;
-  transition: opacity 0.18s ease;
-}
-
-.social-link:hover {
-  opacity: 0.75;
-}
-
-.nav {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-}
-
-.nav-left {
-  justify-self: start;
-}
-
-.nav-center {
-  justify-self: center;
-}
-
-.nav-right {
-  justify-self: end;
-  display: flex;
-  gap: 1rem;
-}
-
-.nav-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.35rem 0.8rem;
-  border-radius: 14px;
-  text-decoration: none;
-  color: inherit;
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
-
-.nav-link:not(.is-active):hover {
-  background: rgb(79 31 50 / 40%);
-}
-
 .is-active {
   font-family: "NeueHaas65", sans-serif;
   font-weight: 600;
   background: #4F1F32;
   color: #FCF4E3;
-}
-
-.main {
-  flex: 1;
-  display: flex;
-  padding: 0;
 }
 </style>

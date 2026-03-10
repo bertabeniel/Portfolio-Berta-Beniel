@@ -24,15 +24,15 @@ const getShiftY = (index: number) => {
 </script>
 
 <template>
-  <section class="home">
-    <div class="gallery-wrap">
-      <div class="gallery-track">
+  <section class="home flex min-h-full flex-col items-start justify-between px-8 pt-6 pb-5 max-[700px]:px-4">
+    <div class="gallery-wrap w-[calc(100%+4rem)] -ml-[calc(50vw-50%)] overflow-x-hidden overflow-y-visible py-4">
+      <div class="gallery-track flex items-start pl-1">
         <img
           v-for="(foto, index) in fotos"
           :key="foto"
           :src="foto"
           :alt="`Imagen ${index + 1}`"
-          class="photo"
+          class="photo relative h-auto w-[clamp(210px,22vw,350px)] aspect-[3/4] object-cover transition-transform duration-200 ease-out max-[700px]:w-[clamp(180px,42vw,260px)]"
           :style="{
             '--tilt': `${getTilt(index)}deg`,
             '--shift-y': `${getShiftY(index)}px`,
@@ -42,7 +42,7 @@ const getShiftY = (index: number) => {
       </div>
     </div>
 
-    <h1 class="title">Portfolio creativo</h1>
+    <h1 class="title leading-none text-[clamp(4rem,8vw,8.2rem)]">Portfolio creativo</h1>
   </section>
 </template>
 

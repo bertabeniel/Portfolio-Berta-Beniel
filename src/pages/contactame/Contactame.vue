@@ -85,19 +85,19 @@ const onSubmit = (event: Event) => {
 </script>
 
 <template>
-  <section class="contactame">
-    <div class="contact-layout">
+  <section class="contactame w-full max-w-[1400px] mx-auto p-8">
+    <div class="contact-layout grid items-start justify-center gap-7 xl:grid-cols-[280px_minmax(0,900px)_280px]">
       <aside class="side-stack side-stack-left" aria-hidden="true">
         <img src="/imagenes/home/1.png" alt="" class="deco-photo deco-photo-top" />
         <img src="/imagenes/home/2.png" alt="" class="deco-photo deco-photo-bottom" />
       </aside>
 
-      <div class="contact-main">
-        <h2 class="title">¿Tienes un proyecto en mente? ¡Escríbeme!</h2>
+      <div class="contact-main w-full max-w-[900px]">
+        <h2 class="title mb-5 text-[2rem] text-[#4f1f32]">¿Tienes un proyecto en mente? ¡Escríbeme!</h2>
 
-        <form class="form" novalidate @submit="onSubmit">
-          <label class="field">
-            <span>Nombre</span>
+        <form class="form grid gap-4" novalidate @submit="onSubmit">
+          <label class="field grid gap-1.5">
+            <span class="font-semibold text-[#4f1f32]">Nombre</span>
             <Input
               v-model="formData.nombre"
               type="text"
@@ -106,11 +106,11 @@ const onSubmit = (event: Event) => {
               required
               class="form-control"
             />
-            <small v-if="errores.nombre" class="field-error">{{ errores.nombre }}</small>
+            <small v-if="errores.nombre" class="field-error text-[0.8rem] leading-tight text-[#9b2948]">{{ errores.nombre }}</small>
           </label>
 
-          <label class="field">
-            <span>Email</span>
+          <label class="field grid gap-1.5">
+            <span class="font-semibold text-[#4f1f32]">Email</span>
             <Input
               v-model="formData.email"
               type="email"
@@ -119,11 +119,11 @@ const onSubmit = (event: Event) => {
               required
               class="form-control"
             />
-            <small v-if="errores.email" class="field-error">{{ errores.email }}</small>
+            <small v-if="errores.email" class="field-error text-[0.8rem] leading-tight text-[#9b2948]">{{ errores.email }}</small>
           </label>
 
-          <label class="field">
-            <span>Tipo de encargo</span>
+          <label class="field grid gap-1.5">
+            <span class="font-semibold text-[#4f1f32]">Tipo de encargo</span>
             <div class="custom-select">
               <button
                 type="button"
@@ -150,11 +150,11 @@ const onSubmit = (event: Event) => {
 
               <input v-model="formData.tipoEncargo" name="tipo-encargo" readonly class="required-proxy" />
             </div>
-            <small v-if="errores.tipoEncargo" class="field-error">{{ errores.tipoEncargo }}</small>
+            <small v-if="errores.tipoEncargo" class="field-error text-[0.8rem] leading-tight text-[#9b2948]">{{ errores.tipoEncargo }}</small>
           </label>
 
-          <label class="field">
-            <span>Describe brevemente tu proyecto</span>
+          <label class="field grid gap-1.5">
+            <span class="font-semibold text-[#4f1f32]">Describe brevemente tu proyecto</span>
             <Textarea
               v-model="formData.descripcion"
               name="descripcion"
@@ -163,11 +163,11 @@ const onSubmit = (event: Event) => {
               required
               class="form-control"
             />
-            <small v-if="errores.descripcion" class="field-error">{{ errores.descripcion }}</small>
+            <small v-if="errores.descripcion" class="field-error text-[0.8rem] leading-tight text-[#9b2948]">{{ errores.descripcion }}</small>
           </label>
 
-          <Button type="submit" class="submit-btn">Enviar</Button>
-          <p v-if="envioExitoso" class="submit-success">{{ envioExitoso }}</p>
+          <Button type="submit" class="submit-btn w-fit border border-[#4f1f32] bg-[#4f1f32] text-[#f4f1ec] hover:border-[#612a40] hover:bg-[#612a40]">Enviar</Button>
+          <p v-if="envioExitoso" class="submit-success mt-1 text-[0.9rem] text-[#2a6a42]">{{ envioExitoso }}</p>
         </form>
       </div>
 
@@ -180,30 +180,6 @@ const onSubmit = (event: Event) => {
 </template>
 
 <style scoped>
-.contactame {
-  width: min(1400px, 100%);
-  margin: 0 auto;
-  padding: 2rem;
-}
-
-.contact-layout {
-  display: grid;
-  grid-template-columns: 280px minmax(0, 900px) 280px;
-  align-items: start;
-  justify-content: center;
-  gap: 1.8rem;
-}
-
-.contact-main {
-  width: min(900px, 100%);
-}
-
-.title {
-  font-size: 2rem;
-  margin-bottom: 1.25rem;
-  color: #4f1f32;
-}
-
 .side-stack {
   position: relative;
   height: 520px;
@@ -263,33 +239,6 @@ const onSubmit = (event: Event) => {
 .side-stack-right .deco-photo-bottom:hover {
   transform: rotate(-6deg) scale(1.05);
   z-index: 4;
-}
-
-.form {
-  display: grid;
-  gap: 1rem;
-}
-
-.field {
-  display: grid;
-  gap: 0.4rem;
-}
-
-.field span {
-  font-weight: 600;
-  color: #4f1f32;
-}
-
-.field-error {
-  color: #9b2948;
-  font-size: 0.8rem;
-  line-height: 1.2;
-}
-
-.submit-success {
-  color: #2a6a42;
-  font-size: 0.9rem;
-  margin-top: 0.2rem;
 }
 
 .select-field {
@@ -379,18 +328,6 @@ const onSubmit = (event: Event) => {
   transform: translateY(-8px);
 }
 
-.submit-btn {
-  width: fit-content;
-  background: #4f1f32;
-  color: #f4f1ec;
-  border: 1px solid #4f1f32;
-}
-
-.submit-btn:hover {
-  background: #612a40;
-  border-color: #612a40;
-}
-
 .form :deep(.form-control) {
   border: 1px solid #c4a8b3;
   border-radius: 0.75rem;
@@ -409,8 +346,8 @@ const onSubmit = (event: Event) => {
 
 @media (max-width: 1180px) {
   .contact-layout {
-    grid-template-columns: 1fr;
-    gap: 0;
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
   }
 
   .side-stack {

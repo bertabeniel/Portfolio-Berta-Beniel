@@ -40,7 +40,7 @@ const proyectos = [
       "Este proyecto me permitió trabajar desde una perspectiva más estratégica, entendiendo la importancia del concepto y del mensaje, pero también del diseño como herramienta para generar conexión emocional entre públicos muy distintos.",
     ],
     imagenes: [
-      "/imagenes/proyectos/campaña intergeneracional/Cartel animado Grupo 6.gif",
+      "/imagenes/proyectos/campaña intergeneracional/Cartel animado Grupo 6.png",
       "/imagenes/proyectos/campaña intergeneracional/Post campaña intergeneracional-01.png",
       "/imagenes/proyectos/campaña intergeneracional/Cartel Grupo 6.png",
       "/imagenes/proyectos/campaña intergeneracional/Mockup Folleto portada y parte de atrás.png",
@@ -80,13 +80,13 @@ const proyectos = [
       "El proyecto me permitió combinar creatividad e ilustración con diseño aplicado al branding, explorando cómo un concepto divertido puede trasladarse de manera profesional a distintos formatos.",
     ],
     imagenes: [
-      "/imagenes/proyectos/kaoka brand/mockup-Pacdora copia.PNG",
-      "/imagenes/proyectos/kaoka brand/Historia bus.PNG",
+      "/imagenes/proyectos/kaoka brand/mockup-Pacdora copia.png",
+      "/imagenes/proyectos/kaoka brand/Historia bus.png",
       "/imagenes/proyectos/kaoka brand/Historia muchas tabletas.JPG",
-      "/imagenes/proyectos/kaoka brand/mockup-Pacdora (3) copia.PNG",
-      "/imagenes/proyectos/kaoka brand/mockup-Pacdora (4).PNG",
-      "/imagenes/proyectos/kaoka brand/mockup-Pacdora 3.PNG",
-      "/imagenes/proyectos/kaoka brand/mockup-Pacdora.PNG",
+      "/imagenes/proyectos/kaoka brand/mockup-Pacdora (3) copia.png",
+      "/imagenes/proyectos/kaoka brand/mockup-Pacdora (4).png",
+      "/imagenes/proyectos/kaoka brand/mockup-Pacdora 3.png",
+      "/imagenes/proyectos/kaoka brand/mockup-Pacdora.png",
     ],
   },
   {
@@ -182,7 +182,7 @@ const proyecto = computed(() =>
 .content {
   padding: 1.2rem 1.1rem 1.4rem 0.6rem;
   display: grid;
-  grid-template-columns: minmax(520px, 1.2fr) minmax(340px, 0.9fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
   gap: 2.2rem;
   align-items: start;
 }
@@ -241,11 +241,17 @@ const proyecto = computed(() =>
   margin-bottom: 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .content {
     grid-template-columns: 1fr;
-    gap: 1.2rem;
+    gap: 1.4rem;
     padding: 1rem;
+  }
+
+  .left {
+    max-width: none;
+    padding-top: 1rem;
+    padding-left: 1rem;
   }
 
   .right {
@@ -254,6 +260,17 @@ const proyecto = computed(() =>
     align-self: stretch;
     margin-top: 0;
     margin-right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .content {
+    gap: 1.2rem;
+    padding: 0.9rem;
+  }
+
+  .left {
+    padding-left: 0.5rem;
   }
 }
 </style>
